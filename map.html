@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <title>Team Map · Bay Area HS Ultimate</title>
   <meta name="description" content="Map of every Bay Area high school ultimate frisbee team in BADA, BUYA and OAK.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,11 +20,11 @@
     <aside class="map-panel" aria-label="Filters and team list">
       <div class="map-panel__intro">
         <h1>Find a team near you</h1>
-        <p>Click a dot for details. The <strong>BUYA</strong> and <strong>OAK</strong> dots open their Club teams.</p>
+        <p>Click a dot or a team in the list to see it on the map.</p>
       </div>
 
       <div class="filter-block">
-        <h2 class="filter-block__title" id="gender-label">Show</h2>
+        <h2 class="filter-block__title" id="gender-label">Division</h2>
         <div class="segmented" data-filter="gender" role="group" aria-labelledby="gender-label">
           <button type="button" data-value="all" aria-pressed="true">All</button>
           <button type="button" data-value="girls" aria-pressed="false">Girls</button>
@@ -35,6 +36,7 @@
       <div class="filter-block">
         <h2 class="filter-block__title" id="category-label">Team type</h2>
         <div class="league-toggles" data-filter="category" role="group" aria-labelledby="category-label"></div>
+        <p class="filter-note">League status as of the 2026 BADA season.</p>
       </div>
 
       <div class="filter-block">

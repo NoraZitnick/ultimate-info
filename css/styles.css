@@ -256,9 +256,6 @@ img { max-width: 100%; }
 
 .leaflet-tooltip { font-family: var(--font); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
 
-.leaflet-marker-icon:hover .pin,
-.leaflet-marker-icon.is-highlighted .pin { transform: scale(1.35); }
-
 /* ---------- Map page ---------- */
 
 .map-page { display: flex; flex-direction: column; }
@@ -309,18 +306,13 @@ img { max-width: 100%; }
 
 .team-row {
   flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0;
-  padding: 8px 10px; border-radius: var(--radius-sm);
-  color: var(--ink); text-decoration: none;
+  padding: 8px 10px; border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
 }
-.team-row:hover, .team-row:focus-visible { background: var(--sky); color: var(--ink); }
 .team-row__text { display: grid; min-width: 0; }
 .team-row__name { font-weight: 700; }
 .team-row__meta { font-size: .82rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.team-row__locate {
-  flex: none; width: 40px; border: 0; border-radius: var(--radius-sm);
-  background: transparent; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer;
-}
-.team-row__locate:hover { background: var(--sky); color: var(--navy); }
+.filter-note { margin: 6px 2px 0; font-size: .78rem; color: var(--ink-soft); }
 
 @media (min-width: 900px) {
   .map-page { flex: none; flex-direction: row; height: calc(100vh - var(--header-h)); }
@@ -380,9 +372,9 @@ img { max-width: 100%; }
   display: flex; flex-direction: column; gap: 4px; height: 100%;
   padding: 16px; border-radius: var(--radius); background: var(--surface);
   border-top: 5px solid var(--accent); box-shadow: var(--shadow);
-  color: var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s;
+  color: var(--ink); text-decoration: none;
 }
-.team-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgb(13 35 64 / 14%); color: var(--ink); }
+.team-card:hover { color: var(--ink); }
 .team-card--bada { --accent: var(--bada); }
 .team-card--buya { --accent: var(--buya); }
 .team-card--oak { --accent: var(--oak); }
@@ -605,7 +597,7 @@ a.timeline__bar:hover { color: #fff; filter: brightness(1.12); transform: transl
 .about { margin: 36px 0; }
 .about__grid { display: grid; gap: 20px; }
 @media (min-width: 860px) { .about__grid { grid-template-columns: 3fr 2fr; align-items: start; } }
-.about__callout { font-family: var(--font-display); font-size: 1.2rem; color: var(--club); }
+.about__callout { font-family: var(--font-display); font-size: 1.2rem; color: var(--navy); }
 
 .mission {
   margin: 0; padding: 24px 28px; border-radius: var(--radius);
@@ -661,3 +653,21 @@ a.timeline__bar:hover { color: #fff; filter: brightness(1.12); transform: transl
   .hero-org { grid-template-columns: 1fr auto; }
   .hero-org__logo { width: 220px; max-height: 170px; justify-self: end; }
 }
+
+.contact-label { margin: 10px 0 6px; }
+
+.event h4 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.joint-row { margin: 0 0 16px; }
+
+@media (max-width: 599px) {
+  .map-legend { bottom: 28px; gap: 4px 10px; padding: 6px 10px; font-size: .72rem; }
+}
+
+.event__tag {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; vertical-align: middle;
+  background: color-mix(in srgb, var(--accent) 14%, #fff); color: var(--accent);
+  font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+}
+
+.event__tag--league { background: color-mix(in srgb, var(--school) 16%, #fff); color: #0d6b3a; }
+.event__tag--nonleague { background: color-mix(in srgb, var(--inactive) 20%, #fff); color: #7a4f00; }

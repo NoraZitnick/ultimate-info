@@ -37,16 +37,14 @@ const LEAGUES = {
     ],
     /** Official BUYA pages (each links to that season's current registration form). */
     registration: [
-      { label: 'Club teams overview', url: 'https://www.bayultimateyouth.org/club' },
-      { label: 'Gold Rush tryouts', url: 'https://www.bayultimateyouth.org/copy-of-club-tryouts-2026' },
-      { label: 'Cali Roll tryouts', url: 'https://www.bayultimateyouth.org/clubtryouts-2026caliroll' },
+      { label: 'Winter Club teams & tryouts', url: 'https://www.bayultimateyouth.org/club' },
       { label: 'YCC (summer) tryouts', url: 'https://www.bayultimateyouth.org/ycc-schedule' },
       { label: 'Scholarships', url: 'https://www.bayultimateyouth.org/scholarship' },
     ],
     /** One map dot per club program, at its most common practice area. */
     spot: {
       name: 'Raimondi Field, Oakland',
-      note: 'Practices are mostly in the East Bay (with some on the Peninsula, South Bay and SF); 2026 Gold Rush tryouts were held here.',
+      note: 'BUYA’s main practice field. Some practices are elsewhere in the East Bay, Peninsula, South Bay or SF.',
       lat: 37.8155,
       lng: -122.2955,
     },
@@ -88,27 +86,27 @@ const DIVISIONS = {
   fall5v5: {
     label: 'Fall 5v5 Developmental League',
     season: 'fall',
-    when: 'Sundays, early Oct – early Nov (2026: Oct 4 – Nov 8) · Hayward & Alameda',
+    when: 'Sundays, early October – early November · Hayward & Alameda',
   },
   oakFall: {
     label: 'OAK Fall Mini League',
     season: 'fall',
-    when: 'Sunday evenings, mid-Sep – mid-Oct (2026: Sep 13 – Oct 18) · Estuary Park',
+    when: 'Sunday evenings, mid-September – mid-October · Estuary Park',
   },
   springD1: {
     label: 'Spring League · Open D1',
     season: 'spring',
-    when: 'Weekends, late Feb – late Apr (2026: Feb 28 – Apr 26)',
+    when: 'Weekends, late February – late April',
   },
   springD2: {
     label: 'Spring League · Open D2',
     season: 'spring',
-    when: 'Weekends, late Feb – late Apr (2026: Feb 28 – Apr 26)',
+    when: 'Weekends, late February – late April',
   },
   springGirls: {
     label: 'Spring League · Girls',
     season: 'spring',
-    when: 'Weekends, late Feb – late Apr (2026: Feb 28 – Apr 26)',
+    when: 'Weekends, late February – late April',
   },
   winterClub: {
     label: 'Winter HS Club',
@@ -148,21 +146,15 @@ const OAK_EMAIL = 'operations@oakultimate.com';
 
 const BUYA_YCC_LINKS = [
   { label: 'YCC tryout schedule', url: 'https://www.bayultimateyouth.org/ycc-schedule' },
-  { label: 'Register for YCC tryouts', url: 'https://registration.teamsnap.com/form/46865' },
   { label: 'BUYA scholarships', url: 'https://www.bayultimateyouth.org/scholarship' },
 ];
 const BUYA_YCC_PRACTICE = [
   'Jan – Mar: tryouts and team selection',
   'Apr – May: kickoff meeting + light practices, 1–2× per month',
   'Jun – Jul: practices 2–3× per week',
-  'Early Aug: USA Ultimate Youth Club Championships (2026 in Aurora, CO)',
+  'Early Aug: USA Ultimate Youth Club Championships',
 ];
-const BUYA_YCC_LOCATION = {
-  name: 'Rotating Bay Area fields',
-  note: '2026 tryouts were held at Minnie & Lovie Ward (SF), Estuary Park (Oakland), Wilder Field (Orinda) and Greer Park (Palo Alto).',
-  lat: 37.8686,
-  lng: -122.2069,
-};
+const BUYA_YCC_LOCATION = LEAGUES.buya.spot;
 
 const OAK_SUMMER_LINKS = [
   { label: 'OAK summer program', url: 'https://www.oakultimate.com/summer' },
@@ -171,7 +163,7 @@ const OAK_SUMMER_LINKS = [
 ];
 const OAK_SUMMER_PRACTICE = [
   'January: registration opens',
-  'February: tryouts (2026 joint BUYA/OAK tryout in SF, then OAK tryouts at Estuary Park)',
+  'February: tryouts, including a joint BUYA/OAK tryout',
   'Jun – Aug: summer season with regular practices',
   'Early Aug: USA Ultimate Youth Club Championships',
 ];
@@ -195,7 +187,7 @@ const OAK_LOCATION = {
  * @property {{name:string, note?:string, lat:number, lng:number}} location
  * @property {string|string[]} practice
  * @property {string} vibe
- * @property {{name?:string, email:string, coaches?:string}} contact
+ * @property {{name?:string, email:string, coaches?:string, extra?:{label:string, email:string}[]}} contact
  * @property {string} [joining]     Who can join
  * @property {{label:string, url:string}[]} [links]
  * @property {string} [squads]      Sub-teams inside the program
@@ -218,7 +210,12 @@ const TEAMS = [
     divisions: ['springD1', 'springD2', 'fall5v5'],
     squads: 'Spring: Red (D1), Yellow & Lo Coup (D2). Fall: Open W, X, Y, Z and Lo Coup.',
     location: { name: 'Berkeley High School', lat: 37.8680, lng: -122.2720 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Season kicks off in September with a first practice at Berkeley High’s stadium',
+      'In past seasons: fall practices Sundays 10am–1pm plus Tue/Thu 4–6pm conditioning',
+      'In past seasons: spring practices three days a week',
+      'Email the team for this year’s schedule',
+    ],
     vibe: 'One of the biggest programs in the Bay. Several open squads, so beginners and D1 players both have a spot.',
     contact: { name: 'General team email', email: 'BHS.ultimate@gmail.com', coaches: 'Joey Ricks' },
     joining: 'Open to new players',
@@ -233,7 +230,12 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
     location: { name: 'Berkeley High School', lat: 37.8680, lng: -122.2720 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Season kicks off in September with a first practice at Berkeley High’s stadium',
+      'In past seasons: fall practices Sundays 10am–1pm plus Tue/Thu 4–6pm conditioning',
+      'In past seasons: spring practices three days a week',
+      'Email the team for this year’s schedule',
+    ],
     vibe: 'Berkeley High’s girls’ team. Big roster with lots of returners.',
     contact: { name: 'General team email', email: 'BHS.ultimate@gmail.com', coaches: 'Joey Ricks' },
     joining: 'Open to new players',
@@ -281,7 +283,10 @@ const TEAMS = [
     divisions: ['springD1', 'fall5v5'],
     squads: 'Fall: DiscOTech Fever, Groove and Rhythm.',
     location: { name: 'Oakland Technical High School', lat: 37.8297, lng: -122.2560 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'In past seasons: 2–3 practices a week at Oakland Tech',
+      'Email the team for this year’s schedule',
+    ],
     vibe: 'Big Oakland program. Three fall teams, so newer players get lots of playing time.',
     contact: { name: 'Thomas V', email: 'thomasernesto@gmail.com', coaches: 'Matthew Straus' },
     joining: 'Open to new players',
@@ -296,7 +301,10 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
     location: { name: 'Oakland Technical High School', lat: 37.8297, lng: -122.2560 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'In past seasons: 2–3 practices a week at Oakland Tech',
+      'Email the team for this year’s schedule',
+    ],
     vibe: '2024 California girls’ state champions. New players welcome.',
     contact: { name: 'Thomas V', email: 'thomasernesto@gmail.com', coaches: 'Matthew Straus' },
     joining: 'Open to new players',
@@ -529,7 +537,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
-    location: { name: 'Palo Alto', lat: 37.4419, lng: -122.1430 },
+    location: { name: 'IM South Fields, Stanford', note: 'Stanford intramural fields off Galvez St.', lat: 37.4313, lng: -122.1550 },
     practice: SCHOOL_PRACTICE,
     vibe: 'South Bay girls’ team. Any experience level.',
     contact: { name: 'Sebastian Miner', email: 'sebastianminer98@gmail.com', coaches: 'Sebastian Miner, Ryan Reynolds' },
@@ -592,18 +600,17 @@ const TEAMS = [
     type: 'Club team (tryout)',
     ages: 'Ages 16–19 (boys / Bx division)',
     divisions: ['winterClub'],
-    location: { name: 'Raimondi Turf Field, Oakland', note: 'Tryout site (1800 Wood St). Practices rotate between the East Bay, Peninsula and South Bay.', lat: 37.8155, lng: -122.2955 },
+    location: LEAGUES.buya.spot,
     practice: [
       '1–2 weekend practices per month, November – March',
       '2–3 tournaments + 3–5 scrimmages against college teams',
-      'Tryouts: early October (2026: Oct 4 & Oct 10, 9am–12pm)',
+      'Tryouts: early October',
     ],
     vibe: 'BUYA’s winter boys’ team since 2018. Plays mostly college teams around the West Coast. High commitment.',
     contact: { name: 'BUYA Club', email: BUYA_CLUB_EMAIL },
     joining: 'Tryout required · $15 tryout + $325 season fee (scholarships available)',
     links: [
-      { label: 'Tryout info', url: 'https://www.bayultimateyouth.org/copy-of-club-tryouts-2026' },
-      { label: 'Register for tryouts', url: 'https://registration.teamsnap.com/form/71705' },
+      { label: 'Tryouts & registration', url: 'https://www.bayultimateyouth.org/club' },
     ],
   },
   {
@@ -615,18 +622,17 @@ const TEAMS = [
     type: 'Club team (tryout)',
     ages: 'Ages 12–18 (girls / Gx division)',
     divisions: ['winterClub'],
-    location: { name: 'Crocker Amazon Fields, San Francisco', note: '2026 tryout site. Practices are mostly in the East Bay, with some on the Peninsula or in SF.', lat: 37.7135, lng: -122.4385 },
+    location: LEAGUES.buya.spot,
     practice: [
       '1–2 practices per month, November – March',
       'Tournaments: Santa Barbara Qualifiers (Jan), Sky Leap or a local youth event (Feb), Emerald City Challenge in Seattle (Mar)',
-      'Tryouts: early October (2026: Oct 4, 9am–12pm)',
+      'Tryouts: early October',
     ],
     vibe: 'BUYA’s winter girls’ team since 2013. Plays mostly open college tournaments.',
     contact: { name: 'BUYA Club', email: BUYA_CLUB_EMAIL },
     joining: 'Tryout required · $15 tryout + $325 season fee (scholarships available)',
     links: [
-      { label: 'Tryout info', url: 'https://www.bayultimateyouth.org/clubtryouts-2026caliroll' },
-      { label: 'Register for tryouts', url: 'https://registration.teamsnap.com/form/71707' },
+      { label: 'Tryouts & registration', url: 'https://www.bayultimateyouth.org/club' },
       { label: 'Instagram', url: 'https://www.instagram.com/californiarollulti/' },
     ],
   },
@@ -717,7 +723,7 @@ const TEAMS = [
     joining: 'Tryout required · active USA Ultimate membership',
     links: [
       { label: 'Team page', url: 'https://www.oakultimate.com/winterstorm' },
-      { label: 'Register for Storm', url: 'https://register.teamsnap.com/form/rsWhvOBmEo4iHsKcSMFvP' },
+      { label: 'Register', url: 'https://www.oakultimate.com/registration' },
       { label: 'Financial aid', url: 'https://www.oakultimate.com/financial-aid' },
     ],
   },
@@ -742,7 +748,7 @@ const TEAMS = [
     joining: 'Tryout required · active USA Ultimate membership',
     links: [
       { label: 'Team page', url: 'https://www.oakultimate.com/winterfrost' },
-      { label: 'Register for Frost', url: 'https://register.teamsnap.com/form/XxvMR3ScPmy4DwfDhIbhJ' },
+      { label: 'Register', url: 'https://www.oakultimate.com/registration' },
       { label: 'Financial aid', url: 'https://www.oakultimate.com/financial-aid' },
     ],
   },
@@ -823,7 +829,13 @@ const TEAMS = [
     location: OAK_LOCATION,
     practice: OAK_SUMMER_PRACTICE,
     vibe: 'U17 girls’ summer team run by OAK and BUYA together since 2026. BUYA’s U17 girls used to play as Belly of the Beast (2024 national champions).',
-    contact: { name: 'OAK Operations · BUYA YCC', email: OAK_EMAIL },
+    contact: {
+      email: OAK_EMAIL,
+      extra: [
+        { label: 'OAK: tryouts through OAK & general questions', email: OAK_EMAIL },
+        { label: 'BUYA: tryouts through BUYA’s YCC program', email: BUYA_YCC_EMAIL },
+      ],
+    },
     joining: 'Tryout required (through OAK or BUYA)',
     links: [...OAK_SUMMER_LINKS, ...BUYA_YCC_LINKS],
   },
@@ -838,7 +850,7 @@ const TEAMS = [
     divisions: ['oakFall'],
     location: { name: 'Estuary Park, Oakland', lat: 37.7886, lng: -122.2622 },
     practice: [
-      'Six Sunday-evening sessions (2026: Sep 13 – Oct 18, 5–9pm window)',
+      'Six Sunday-evening sessions, mid-September to mid-October',
       'Each session: warm-up, drills, small-sided “minis” and full-field scrimmages',
       'Groups split by age and skill level',
     ],
@@ -847,7 +859,7 @@ const TEAMS = [
     joining: 'Anyone can sign up · $150 (financial aid available)',
     links: [
       { label: 'Fall program info', url: 'https://www.oakultimate.com/fall' },
-      { label: 'Register', url: 'https://register.teamsnap.com/form/F1Fs22sKDdzoux41Rfsxp' },
+      { label: 'Register', url: 'https://www.oakultimate.com/registration' },
     ],
   },
 ];

@@ -1,7 +1,8 @@
 /**
  * Club Teams page:
  *  - fills each [data-club-cards] list with the teams whose program and season
- *    (derived from their divisions) match the list's data attributes;
+ *    (derived from their divisions) match the list's data attributes; data-league="joint"
+ *    lists teams shared by both programs;
  *  - fills each [data-registration-links] list with that program's official pages.
  */
 (() => {
@@ -14,11 +15,10 @@
   }
 
   function clubCard(team, league) {
-    const joint = Site.teamOrgs(team).length > 1 ? '<span class="badge badge--joint">OAK + BUYA</span>' : '';
     return `
       <li>
         <a class="team-card team-card--${Site.teamColor(team)}" href="${Site.teamUrl(team)}">
-          <span class="team-card__badges">${Site.genderBadge(team.gender)}${joint}</span>
+          <span class="team-card__badges">${Site.genderBadge(team.gender)}</span>
           <span class="team-card__name">${esc(team.name)}</span>
           <span class="team-card__meta">${esc(team.ages)}</span>
         </a>
@@ -27,7 +27,12 @@
 
   document.querySelectorAll('[data-club-cards]').forEach((list) => {
     const { league, season } = list.dataset;
-    list.innerHTML = Site.orgTeams(league)
+    // Shared teams get their own "joint" row instead of appearing under both programs.
+    const isJoint = (team) => Site.teamOrgs(team).length > 1;
+    const teams = league === 'joint'
+      ? TEAMS.filter(isJoint)
+      : Site.orgTeams(league).filter((team) => !isJoint(team));
+    list.innerHTML = teams
       .filter((team) => teamSeason(team) === season)
       .map((team) => clubCard(team, league))
       .join('');

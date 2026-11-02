@@ -106,7 +106,7 @@
       html: `<span class="pin pin--${key} pin--org">${esc(LEAGUES[key].name)}</span>`,
       iconSize: [58, 30],
       iconAnchor: [29 - dx, 15 - dy],
-      tooltipAnchor: [dx, dy - 15],
+      popupAnchor: [dx, dy - 15],
     });
   }
 
@@ -115,9 +115,21 @@
       <div class="popup">
         <div class="popup__badges">${Site.leagueStatusBadge(team)}${Site.genderBadge(team.gender)}</div>
         <h3 class="popup__title">${esc(team.name)}</h3>
-        <p class="popup__meta">${esc(team.program)}</p>
+        <p class="popup__meta">${esc(Site.teamSeasons(team))}</p>
         <p class="popup__meta">📍 ${esc(team.location.name)}</p>
         <a class="btn btn--small" href="${Site.teamUrl(team)}">View team →</a>
+      </div>`;
+  }
+
+  function clubPopup(key) {
+    const org = LEAGUES[key];
+    return `
+      <div class="popup">
+        <div class="popup__badges">${Site.leagueBadge(key)}<span class="badge badge--gender">Club</span></div>
+        <h3 class="popup__title">${esc(org.fullName)}</h3>
+        <p class="popup__meta">${Site.orgTeams(key).length} Club teams · ${esc(org.blurb)}</p>
+        <p class="popup__meta">📍 ${esc(org.spot.name)}</p>
+        <a class="btn btn--small" href="${Site.orgUrl(key)}">See all teams →</a>
       </div>`;
   }
 
@@ -129,25 +141,18 @@
       icon: schoolIcon(team, offsets.get(team.id)),
       title: team.name,
       alt: `${team.name} (high school, ${GENDERS[team.gender].label})`,
-      riseOnHover: true,
     }).bindPopup(schoolPopup(team));
     markers.set(team.id, marker);
   });
 
   clubOrgs.forEach((key) => {
     const org = LEAGUES[key];
-    const count = Site.orgTeams(key).length;
     const marker = L.marker([org.spot.lat, org.spot.lng], {
       icon: clubIcon(key),
-      title: `${org.fullName}: see all ${count} teams`,
+      title: org.fullName,
       alt: `${org.fullName} Club teams`,
-      riseOnHover: true,
       zIndexOffset: 500,
-    })
-      .bindTooltip(`<strong>${esc(org.fullName)}</strong><br>${count} Club teams · click to see them all`, {
-        direction: 'top',
-      })
-      .on('click', () => window.location.assign(Site.orgUrl(key)));
+    }).bindPopup(clubPopup(key));
     markers.set(`org:${key}`, marker);
   });
 
@@ -173,14 +178,6 @@
     });
   }
 
-  function setHighlight(markerKey, on) {
-    const marker = markers.get(markerKey);
-    const el = marker?.getElement();
-    if (!el) return;
-    el.classList.toggle('is-highlighted', on);
-    marker.setZIndexOffset(on ? 1000 : markerKey.startsWith('org:') ? 500 : 0);
-  }
-
   /* ---------- List ---------- */
 
   function orgRow(key) {
@@ -188,28 +185,26 @@
     const teams = Site.filterTeams(Site.orgTeams(key), { gender: state.gender });
     return `
       <li>
-        <a class="team-row" href="${Site.orgUrl(key)}" data-marker="org:${key}">
+        <button class="team-row" type="button" data-locate="org:${key}">
           <span class="pin pin--${key} pin--org pin--org-sm" aria-hidden="true">${esc(org.name)}</span>
           <span class="team-row__text">
             <span class="team-row__name">${esc(org.fullName)}</span>
             <span class="team-row__meta">${teams.length} Club teams · ${esc(org.spot.name)}</span>
           </span>
-        </a>
-        <button class="team-row__locate" type="button" data-locate="org:${key}" aria-label="Show ${esc(org.fullName)} on map">⌖</button>
+        </button>
       </li>`;
   }
 
   function schoolRow(team) {
     return `
       <li>
-        <a class="team-row" href="${Site.teamUrl(team)}" data-marker="${esc(team.id)}">
+        <button class="team-row" type="button" data-locate="${esc(team.id)}">
           <span class="pin pin--${Site.schoolStatus(team)} pin--sm" aria-hidden="true">${GENDERS[team.gender].short}</span>
           <span class="team-row__text">
             <span class="team-row__name">${esc(team.name)}</span>
             <span class="team-row__meta">${esc(GENDERS[team.gender].label)} · ${team.inLeague === false ? 'Non-league · ' : ''}${esc(team.location.name)}</span>
           </span>
-        </a>
-        <button class="team-row__locate" type="button" data-locate="${esc(team.id)}" aria-label="Show ${esc(team.name)} on map">⌖</button>
+        </button>
       </li>`;
   }
 
@@ -271,19 +266,15 @@
       render();
     });
 
+    // Clicking a list row shows that team on the map; its popup links to the team page.
     els.list.addEventListener('click', (event) => {
-      const locate = event.target.closest('[data-locate]');
-      if (!locate) return;
-      const marker = markers.get(locate.dataset.locate);
+      const row = event.target.closest('[data-locate]');
+      if (!row) return;
+      const marker = markers.get(row.dataset.locate);
+      const mapEl = map.getContainer();
+      if (mapEl.getBoundingClientRect().top < 0) mapEl.scrollIntoView({ behavior: 'smooth' });
       map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 13), { duration: 0.8 });
-      map.once('moveend', () => (marker.getPopup() ? marker.openPopup() : marker.openTooltip()));
-    });
-
-    ['mouseover', 'mouseout', 'focusin', 'focusout'].forEach((type) => {
-      els.list.addEventListener(type, (event) => {
-        const row = event.target.closest('[data-marker]');
-        if (row) setHighlight(row.dataset.marker, type === 'mouseover' || type === 'focusin');
-      });
+      map.once('moveend', () => marker.openPopup());
     });
 
     let resizeTimer;

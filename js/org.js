@@ -58,7 +58,7 @@
       <section class="hero hero--${orgKey}">
         <div class="container hero-org">
           <div>
-            <a class="back-link" href="map.html">← Back to map</a>
+            <a class="back-link" href="map.html" data-back>← Back</a>
             <div class="hero__badges">${Site.leagueBadge(orgKey)}<span class="badge badge--ghost">Club program</span></div>
             <h1>${esc(org.fullName)}</h1>
             <p class="hero__lead">${esc(org.about)}</p>
@@ -124,7 +124,20 @@
       </div>`;
   }
 
+  /** "Back" returns to the previous page on this site; opened directly, it goes to the map. */
+  function bindBackLink() {
+    const link = root.querySelector('[data-back]');
+    if (!link || window.history.length < 2) return;
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.history.back();
+    });
+  }
+
   const orgKey = new URLSearchParams(window.location.search).get('org');
-  if (LEAGUES[orgKey]?.category === 'club') renderOrg(orgKey);
+  if (LEAGUES[orgKey]?.category === 'club') {
+    renderOrg(orgKey);
+    bindBackLink();
+  }
   else renderNotFound();
 })();

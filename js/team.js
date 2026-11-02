@@ -101,15 +101,43 @@
 
   function leagueStatus(team) {
     const note = team.inLeague === false
-      ? 'Not registered in the 2026 BADA leagues. Email the team to ask if they’re playing this season.'
-      : team.leagueNote ?? 'Registered in the 2026 BADA leagues.';
+      ? 'Not in a BADA league as of the 2026 season. Email the team to ask if they’re playing.'
+      : team.leagueNote ?? 'In the BADA leagues as of the 2026 season.';
     return `${Site.leagueStatusBadge(team)} <span class="muted">${esc(note)}</span>`;
   }
 
+  /** Non-league teams only list where they've played before, without season dates. */
   function seasonList(team) {
+    const inactive = team.inLeague === false;
     return team.divisions
-      .map((key) => `<li>${Site.divisionChip(key)}<span class="season-when">${esc(DIVISIONS[key].when)}</span></li>`)
+      .map((key) => `<li>${Site.divisionChip(key)}${inactive ? '' : `<span class="season-when">${esc(DIVISIONS[key].when)}</span>`}</li>`)
       .join('');
+  }
+
+  function leaguesPanel(team) {
+    const intro = team.inLeague === false
+      ? 'Not in a league this season. In past seasons they’ve played:'
+      : 'Click a league to see how that season works.';
+    return `
+      <section class="panel">
+        <h2 class="panel__title">Leagues &amp; seasons</h2>
+        <p class="muted">${intro}</p>
+        <ul class="season-list">${seasonList(team)}</ul>
+      </section>`;
+  }
+
+  function contactHtml(team, mailSubject) {
+    const { contact } = team;
+    const button = (email) => `<a class="btn btn--block" href="mailto:${esc(email)}?subject=${mailSubject}">✉ ${esc(email)}</a>`;
+    const emails = contact.extra
+      ? contact.extra.map((c) => `<p class="muted contact-label">${esc(c.label)}</p>${button(c.email)}`).join('')
+      : `${contact.name ? `<p><strong>${esc(contact.name)}</strong></p>` : ''}${button(contact.email)}`;
+    return `
+          <section class="panel panel--contact">
+            <h2 class="panel__title">Contact</h2>
+            ${emails}
+            ${contact.coaches ? `<p class="muted">Coaches: ${esc(contact.coaches)}</p>` : ''}
+          </section>`;
   }
 
   function linksHtml(team) {
@@ -125,7 +153,7 @@
 
   function renderDetail(team) {
     document.title = `${team.name} · Bay Area HS Ultimate`;
-    const { location, contact } = team;
+    const { location } = team;
     const directions = `https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`;
     const mailSubject = encodeURIComponent(`Interested in ${team.name}`);
 
@@ -147,11 +175,7 @@
             ${team.squads ? `<p class="muted"><strong>Squads:</strong> ${esc(team.squads)}</p>` : ''}
           </section>
 
-          <section class="panel">
-            <h2 class="panel__title">Division &amp; season</h2>
-            <p class="muted">Click a division to see that season.</p>
-            <ul class="season-list">${seasonList(team)}</ul>
-          </section>
+          ${leaguesPanel(team)}
 
           <section class="panel">
             <h2 class="panel__title">Practice schedule</h2>
@@ -165,7 +189,7 @@
           <section class="panel">
             <h2 class="panel__title">Where they meet</h2>
             <div id="team-map" class="team-map" role="img" aria-label="Map showing ${esc(location.name)}"></div>
-            <p class="location-name">📍 ${esc(location.name)}</p>
+            <p class="location-name"><a href="${directions}" target="_blank" rel="noopener">📍 ${esc(location.name)}</a></p>
             ${location.note ? `<p class="muted">${esc(location.note)}</p>` : ''}
             <a class="text-link" href="${directions}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
           </section>
@@ -182,12 +206,7 @@
             </dl>
           </section>
 
-          <section class="panel panel--contact">
-            <h2 class="panel__title">Contact</h2>
-            ${contact.name ? `<p><strong>${esc(contact.name)}</strong></p>` : ''}
-            <a class="btn btn--block" href="mailto:${esc(contact.email)}?subject=${mailSubject}">✉ ${esc(contact.email)}</a>
-            ${contact.coaches ? `<p class="muted">Coaches: ${esc(contact.coaches)}</p>` : ''}
-          </section>
+${contactHtml(team, mailSubject)}
         </aside>
       </div>`;
 
