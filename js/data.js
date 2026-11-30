@@ -45,6 +45,8 @@ const LEAGUES = {
     spot: {
       name: 'Raimondi Field, Oakland',
       note: 'BUYA’s main practice field. Some practices are elsewhere in the East Bay, Peninsula, South Bay or SF.',
+      /** Practices rotate between sites; the dot marks the most common one. */
+      varies: true,
       lat: 37.8155,
       lng: -122.2955,
     },

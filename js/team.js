@@ -109,7 +109,7 @@
   /** Non-league teams only list where they've played before, without season dates. */
   function seasonList(team) {
     const inactive = team.inLeague === false;
-    return team.divisions
+    return Site.sortedDivisions(team)
       .map((key) => `<li>${Site.divisionChip(key)}${inactive ? '' : `<span class="season-when">${esc(DIVISIONS[key].when)}</span>`}</li>`)
       .join('');
   }
@@ -189,7 +189,7 @@
           <section class="panel">
             <h2 class="panel__title">Where they meet</h2>
             <div id="team-map" class="team-map" role="img" aria-label="Map showing ${esc(location.name)}"></div>
-            <p class="location-name"><a href="${directions}" target="_blank" rel="noopener">📍 ${esc(location.name)}</a></p>
+            <p class="location-name"><a href="${directions}" target="_blank" rel="noopener">📍 ${location.varies ? 'Locations vary · usually ' : ''}${esc(location.name)}</a></p>
             ${location.note ? `<p class="muted">${esc(location.note)}</p>` : ''}
             <a class="text-link" href="${directions}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
           </section>

@@ -78,7 +78,7 @@
           <section class="panel">
             <h2 class="panel__title">Main practice area</h2>
             <div id="org-map" class="team-map" role="img" aria-label="Map showing ${esc(org.spot.name)}"></div>
-            <p class="location-name">📍 ${esc(org.spot.name)}</p>
+            <p class="location-name">📍 ${org.spot.varies ? 'Locations vary · usually ' : ''}${esc(org.spot.name)}</p>
             <p class="muted">${esc(org.spot.note)}</p>
           </section>
 

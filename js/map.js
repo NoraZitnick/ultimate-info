@@ -40,8 +40,10 @@
   const teamBounds = L.latLngBounds(allPoints);
 
   const map = L.map('map', {
-    zoomSnap: 0.25,
-    zoomDelta: 0.5,
+    // Whole zoom levels only: at fractional zooms Leaflet scales the tiles with a CSS
+    // transform, which leaves hairline seams between them.
+    zoomSnap: 1,
+    zoomDelta: 1,
     wheelPxPerZoomLevel: 100,
     wheelDebounceTime: 30,
     maxBounds: teamBounds.pad(0.6),
@@ -55,10 +57,10 @@
   map.on('moveend', () => map.panInsideBounds(map.options.maxBounds, { animate: false }));
   Site.addBaseLayer(map);
 
-  /** Lets users zoom out only slightly past the view that fits every team. */
+  /** Stops users zooming out past the view that fits every team. */
   function fitToBayArea() {
     const fitZoom = map.getBoundsZoom(teamBounds, false, L.point(40, 40));
-    map.setMinZoom(fitZoom - 0.5);
+    map.setMinZoom(fitZoom);
     map.fitBounds(teamBounds, { padding: [40, 40] });
   }
 
@@ -121,6 +123,11 @@
       </div>`;
   }
 
+  /** Short location text for a club dot; flags programs whose practice sites rotate. */
+  function orgLocationText(org) {
+    return org.spot.varies ? `Locations vary · usually ${org.spot.name}` : org.spot.name;
+  }
+
   function clubPopup(key) {
     const org = LEAGUES[key];
     return `
@@ -128,7 +135,7 @@
         <div class="popup__badges">${Site.leagueBadge(key)}<span class="badge badge--gender">Club</span></div>
         <h3 class="popup__title">${esc(org.fullName)}</h3>
         <p class="popup__meta">${Site.orgTeams(key).length} Club teams · ${esc(org.blurb)}</p>
-        <p class="popup__meta">📍 ${esc(org.spot.name)}</p>
+        <p class="popup__meta">📍 ${esc(orgLocationText(org))}</p>
         <a class="btn btn--small" href="${Site.orgUrl(key)}">See all teams →</a>
       </div>`;
   }
@@ -189,7 +196,7 @@
           <span class="pin pin--${key} pin--org pin--org-sm" aria-hidden="true">${esc(org.name)}</span>
           <span class="team-row__text">
             <span class="team-row__name">${esc(org.fullName)}</span>
-            <span class="team-row__meta">${teams.length} Club teams · ${esc(org.spot.name)}</span>
+            <span class="team-row__meta">${teams.length} Club teams · ${esc(orgLocationText(org))}</span>
           </span>
         </button>
       </li>`;
@@ -281,7 +288,7 @@
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        map.setMinZoom(map.getBoundsZoom(teamBounds, false, L.point(40, 40)) - 0.5);
+        map.setMinZoom(map.getBoundsZoom(teamBounds, false, L.point(40, 40)));
       }, 200);
     });
   }

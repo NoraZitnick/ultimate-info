@@ -74,6 +74,12 @@ const Site = (() => {
       .join(' · ');
   }
 
+  /** A team's division keys sorted by season (fall first), keeping their order within a season. */
+  function sortedDivisions(team) {
+    const rank = (key) => SEASON_ORDER.indexOf(DIVISIONS[key].season);
+    return [...team.divisions].sort((a, b) => rank(a) - rank(b));
+  }
+
   function orgTeams(leagueKey) {
     return TEAMS.filter((team) => teamOrgs(team).includes(leagueKey));
   }
@@ -201,6 +207,7 @@ const Site = (() => {
     schoolStatus,
     teamColor,
     teamSeasons,
+    sortedDivisions,
     leagueStatusBadge,
     filterTeams,
     leagueBadge,
