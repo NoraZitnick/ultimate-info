@@ -604,9 +604,10 @@ const TEAMS = [
     practice: [
       '1–2 weekend practices per month, November – March',
       '2–3 tournaments + 3–5 scrimmages against college teams',
+      'Past tournaments: Pres Day Qualifiers and Stanford Open (college), Emerald City Challenge in Seattle (youth club)',
       'Tryouts: early October',
     ],
-    vibe: 'BUYA’s winter boys’ team since 2018. Plays mostly college teams around the West Coast. High commitment.',
+    vibe: 'BUYA’s winter boys’ team since 2018. Plays college and youth club teams around the West Coast. High commitment.',
     contact: { name: 'BUYA Club', email: BUYA_CLUB_EMAIL },
     joining: 'Tryout required · $15 tryout + $325 season fee (scholarships available)',
     links: [
@@ -625,10 +626,10 @@ const TEAMS = [
     location: LEAGUES.buya.spot,
     practice: [
       '1–2 practices per month, November – March',
-      'Tournaments: Santa Barbara Qualifiers (Jan), Sky Leap or a local youth event (Feb), Emerald City Challenge in Seattle (Mar)',
+      'Tournaments: Santa Barbara Qualifiers (college, Jan), Sky Leap (adult women’s) or a local youth event (Feb), Emerald City Challenge (youth club, Seattle, Mar)',
       'Tryouts: early October',
     ],
-    vibe: 'BUYA’s winter girls’ team since 2013. Plays mostly open college tournaments.',
+    vibe: 'BUYA’s winter girls’ team since 2013. Plays a mix of college and youth club tournaments.',
     contact: { name: 'BUYA Club', email: BUYA_CLUB_EMAIL },
     joining: 'Tryout required · $15 tryout + $325 season fee (scholarships available)',
     links: [
@@ -714,7 +715,7 @@ const TEAMS = [
     location: OAK_LOCATION,
     practice: [
       '2–3 practices per month, November – early March',
-      'Santa Barbara Qualifiers (early Jan) and Emerald City Challenge in Seattle (late Feb / early Mar)',
+      'Santa Barbara Qualifiers (college, early Jan) and Emerald City Challenge (youth club, Seattle, late Feb / early Mar)',
       'Possibly one local tournament plus scrimmages with college teams',
       'Tryouts: October, after the high school fall season',
     ],
@@ -739,7 +740,7 @@ const TEAMS = [
     location: OAK_LOCATION,
     practice: [
       '2–3 practices per month, November – early March',
-      'Santa Barbara Qualifiers (early Jan) and Emerald City Challenge in Seattle (late Feb / early Mar)',
+      'Santa Barbara Qualifiers (college, early Jan) and Emerald City Challenge (youth club, Seattle, late Feb / early Mar)',
       'Possibly one local tournament plus scrimmages with college teams',
       'Tryouts: October, after the high school fall season',
     ],
