@@ -196,6 +196,7 @@
           <section class="panel">
             <h2 class="panel__title">Practice schedule</h2>
             <ul class="check-list">${asList(team.practice).map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+            ${team.verified ? `<p class="verified-note">✓ Confirmed by the team · accurate as of ${esc(team.verified)}</p>` : ''}
           </section>
 
           ${linksHtml(team)}

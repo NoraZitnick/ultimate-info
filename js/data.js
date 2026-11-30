@@ -115,6 +115,11 @@ const DIVISIONS = {
     season: 'winter',
     when: 'Nov – early Mar · tryouts in October',
   },
+  winterU15: {
+    label: 'Winter Club · U15 / Middle School',
+    season: 'winter',
+    when: 'Mid-November – early March · ~2 practices a month',
+  },
   yccU20: {
     label: 'Summer YCC · U20',
     season: 'summer',
@@ -196,6 +201,7 @@ const OAK_LOCATION = {
  * @property {boolean} [inLeague]   false = not registered in a 2026 BADA league (default true)
  * @property {string} [leagueNote]  Extra note about league registration
  * @property {string[]} [affiliations] Every program a joint team belongs to (defaults to [league])
+ * @property {string} [verified]    Date the team confirmed its practice/contact info by email
  */
 
 /** @type {Team[]} */
@@ -286,12 +292,12 @@ const TEAMS = [
     squads: 'Fall: DiscOTech Fever, Groove and Rhythm.',
     location: { name: 'Oakland Technical High School', lat: 37.8297, lng: -122.2560 },
     practice: [
-      'In past seasons: 2–3 practices a week at Oakland Tech',
-      'Email the team for this year’s schedule',
+      'Usually Tuesdays & Thursdays, 7–9pm at Oakland Tech',
     ],
     vibe: 'Big Oakland program. Three fall teams, so newer players get lots of playing time.',
     contact: { name: 'Thomas V', email: 'thomasernesto@gmail.com', coaches: 'Matthew Straus' },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
   {
     id: 'oakland-tech-dynamos',
@@ -304,12 +310,12 @@ const TEAMS = [
     divisions: ['springGirls', 'fall5v5'],
     location: { name: 'Oakland Technical High School', lat: 37.8297, lng: -122.2560 },
     practice: [
-      'In past seasons: 2–3 practices a week at Oakland Tech',
-      'Email the team for this year’s schedule',
+      'Usually Tuesdays & Thursdays, 7–9pm at Oakland Tech',
     ],
     vibe: '2024 California girls’ state champions. New players welcome.',
     contact: { name: 'Thomas V', email: 'thomasernesto@gmail.com', coaches: 'Matthew Straus' },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
   {
     id: 'albany-breakside',
@@ -321,11 +327,23 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springD1', 'springD2', 'fall5v5'],
     squads: 'Fall team plays as Albany Forceside.',
-    location: { name: 'Albany High School', lat: 37.8920, lng: -122.2933 },
-    practice: SCHOOL_PRACTICE,
+    location: {
+      name: 'Cougar Field, Albany',
+      note: 'The team competes with other groups for school district field space, so check with the coach for the current location.',
+      varies: true,
+      lat: 37.8920,
+      lng: -122.2933,
+    },
+    practice: [
+      'Fall: Tuesdays & Thursdays, 5–8pm',
+      'Winter: 4:30–7pm',
+      'Spring: Tuesdays & Thursdays, 5–8pm',
+      'Usually at Cougar Field. Check with the coach for location',
+    ],
     vibe: 'Fields a D1 and a D2 team, so newer players still get real games.',
     contact: { name: 'General team email', email: 'ahscougarsultimate@gmail.com', coaches: 'Lawrence McKendell, Dave Owen' },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
   {
     id: 'monarchs-open',
@@ -337,10 +355,14 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
     location: { name: 'Alameda', note: 'Fall league games are at Godfrey Park, Alameda.', lat: 37.7652, lng: -122.2416 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Winter: practice schedule not set yet',
+      'Spring: practices expected Mon, Wed & Fri afternoons',
+    ],
     vibe: 'Alameda’s citywide team, open to players from any Alameda school. Plays D1.',
-    contact: { name: 'Jack Duffey', email: 'jduff025@gmail.com', coaches: 'Quinton Yap' },
+    contact: { name: 'Alameda Ultimate', email: 'info@alamedaultimate.org', coaches: 'Quinton Yap' },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
   {
     id: 'monarchs-gx',
@@ -352,10 +374,14 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
     location: { name: 'Alameda', note: 'Fall league games are at Godfrey Park, Alameda.', lat: 37.7652, lng: -122.2416 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Winter: practice schedule not set yet',
+      'Spring: practices expected Mon, Wed & Fri afternoons',
+    ],
     vibe: 'Girls’ team for players from any Alameda school.',
-    contact: { name: 'Jack Duffey', email: 'jduff025@gmail.com', coaches: 'Quinton Yap' },
+    contact: { name: 'Alameda Ultimate', email: 'info@alamedaultimate.org', coaches: 'Quinton Yap' },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
   {
     id: 'maybeck-pineapples',
@@ -431,12 +457,15 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
     location: { name: 'Making Waves Academy, Richmond', lat: 37.9420, lng: -122.3250 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Wednesdays during lunch',
+    ],
     vibe: 'School girls’ team in Richmond.',
     contact: { name: 'Zach Paschall', email: 'zacharypaschall@gmail.com', coaches: 'Zach Paschall' },
     joining: 'Making Waves students only',
     /** Only these players can join; shown as a lock badge. */
     restricted: 'Students only',
+    verified: '11/29/2026',
   },
   {
     id: 'new-tech-penguins',
@@ -550,10 +579,23 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
     location: { name: 'IM South Fields, Stanford', note: 'Stanford intramural fields off Galvez St.', lat: 37.4313, lng: -122.1550 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Mondays & Wednesdays, 4:30–6pm',
+      'Weekends 10am–12pm when there’s no other event scheduled',
+      'All practices are at the Stanford IM South fields',
+    ],
     vibe: 'South Bay girls’ team. Any experience level.',
-    contact: { name: 'Sebastian Miner', email: 'sebastianminer98@gmail.com', coaches: 'Sebastian Miner, Ryan Reynolds' },
+    contact: {
+      name: 'Sebastian Miner',
+      email: 'sebastianminer98@gmail.com',
+      coaches: 'Sebastian Miner, Ryan Reynolds',
+      extra: [
+        { label: 'Sebastian Miner', email: 'sebastianminer98@gmail.com' },
+        { label: 'Coach Ryan Reynolds', email: 'talmadge33@yahoo.com' },
+      ],
+    },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
   {
     id: 'bellarmine-bells',
@@ -565,12 +607,15 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
     location: { name: 'Bellarmine College Prep, San Jose', lat: 37.3410, lng: -121.9185 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Mondays & Wednesdays, 3–5pm',
+    ],
     vibe: 'San Jose school team. Plays D1.',
     contact: { name: 'General team email', email: 'bellarminecp.ultimate@gmail.com', coaches: 'Afifa Tawil, Zack Peterson' },
     joining: 'Bellarmine students only',
     /** Only these players can join; shown as a lock badge. */
     restricted: 'Students only',
+    verified: '11/29/2026',
   },
   {
     id: 'orchard-city-stacks',
@@ -583,10 +628,16 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springD2', 'fall5v5'],
     location: { name: 'Campbell', lat: 37.2872, lng: -121.9500 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Fall practice schedule is kept up to date on the team website',
+    ],
+    links: [
+      { label: 'Orchard City Stacks website', url: 'https://orchardcitystacks.org' },
+    ],
     vibe: 'South Bay community program with teams from elementary to high school. The HS team is developmental.',
     contact: { name: 'Orchard City Stacks', email: 'orchardcitystacks@gmail.com', coaches: 'Matt Bookman' },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
   {
     id: 'santa-cruz',
@@ -598,10 +649,14 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
     location: { name: 'Santa Cruz', lat: 36.9741, lng: -122.0308 },
-    practice: SCHOOL_PRACTICE,
+    practice: [
+      'Tuesdays & Thursdays after school',
+      'Sunday practices on turf if rain cancels other practices',
+    ],
     vibe: 'Santa Cruz’s community high school team. Plays D1 in the BADA league.',
     contact: { name: 'Club email', email: 'hello@santacruzultimate.org', coaches: 'Thein Mai, Robert Clark' },
     joining: 'Open to new players',
+    verified: '11/29/2026',
   },
 
   /* ---------- BUYA: club teams ---------- */
@@ -764,6 +819,59 @@ const TEAMS = [
     links: [
       { label: 'Team page', url: 'https://www.oakultimate.com/winterfrost' },
       { label: 'Register', url: 'https://www.oakultimate.com/registration' },
+      { label: 'Financial aid', url: 'https://www.oakultimate.com/financial-aid' },
+    ],
+  },
+  {
+    id: 'oak-tempest',
+    name: 'OAK Tempest',
+    program: 'Oakland Ultimate (OAK)',
+    league: 'oak',
+    gender: 'girls',
+    type: 'Club team (no tryout)',
+    ages: 'Under 15 / middle school (girls / Gx / FMP / non-binary)',
+    divisions: ['winterU15'],
+    location: {
+      name: 'Estuary Park, Oakland',
+      note: 'Practices alternate between Estuary Park and Wilder in Orinda.',
+      varies: true,
+      lat: 37.7886,
+      lng: -122.2622,
+    },
+    practice: [
+      '7–8 practices (about 2 a month), mid-November – early March',
+      'Practices alternate between Estuary Park (Oakland) and Wilder (Orinda)',
+      'Travel tournaments: Beach of Dreams in Santa Monica (early Jan) and Emerald City Challenge in Seattle (late Feb)',
+    ],
+    vibe: 'OAK’s winter team for middle school girls. No tryouts, though effort and focus at practice can affect travel tournament spots.',
+    contact: { name: 'OAK Operations', email: OAK_EMAIL },
+    joining: 'No tryout · active USA Ultimate membership · tournament costs set per event',
+    links: [
+      { label: 'Team page', url: 'https://www.oakultimate.com/wintertempest' },
+      { label: 'Register', url: 'https://register.teamsnap.com/form/tUAt2pp0O8YdZRStYwBX3' },
+      { label: 'Financial aid', url: 'https://www.oakultimate.com/financial-aid' },
+    ],
+  },
+  {
+    id: 'oak-vortex',
+    name: 'OAK Vortex',
+    program: 'Oakland Ultimate (OAK)',
+    league: 'oak',
+    gender: 'open',
+    type: 'Club team',
+    ages: 'Under 15 / middle school (open / Bx division)',
+    divisions: ['winterU15'],
+    location: OAK_LOCATION,
+    practice: [
+      'Winter season, roughly mid-November – early March',
+      'Check the team page or email OAK for this year’s practice schedule',
+    ],
+    vibe: 'OAK’s newest winter team: a welcoming space for middle school players under 15.',
+    contact: { name: 'OAK Operations', email: OAK_EMAIL },
+    joining: 'Register through OAK · see the team page for tryout details',
+    links: [
+      { label: 'Team page', url: 'https://www.oakultimate.com/wintervortex' },
+      { label: 'Register', url: 'https://register.teamsnap.com/form/zEzNeFtH0ZwheEaLMxIbv' },
       { label: 'Financial aid', url: 'https://www.oakultimate.com/financial-aid' },
     ],
   },

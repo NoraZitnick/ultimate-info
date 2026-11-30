@@ -96,6 +96,7 @@ img { max-width: 100%; }
 .skip-link:focus { top: 8px; }
 
 .muted { color: var(--ink-soft); font-size: .95rem; }
+.verified-note { margin: 14px 0 0; color: var(--school); font-size: .85rem; font-weight: 700; }
 .eyebrow {
   margin: 0 0 .4em; font-size: .78rem; font-weight: 800;
   letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft);
