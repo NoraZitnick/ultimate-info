@@ -9,8 +9,8 @@
   const esc = Site.escapeHtml;
 
   const SEASON_GROUPS = [
-    { season: 'winter', title: 'Winter High School Club', when: 'Tryouts in October · season November – early March' },
-    { season: 'summer', title: 'Summer Club (YCC)', when: 'Tryouts January – February · season June – August' },
+    { season: 'winter', title: 'Winter Club', when: 'Season November – early March · high school teams try out in October' },
+    { season: 'summer', title: 'Summer Club', when: 'Tryouts January – February · season June – August' },
     { season: 'fall', title: 'Fall development', when: 'September – October · no tryout' },
   ];
 

@@ -11,6 +11,7 @@ const Site = (() => {
     { href: 'team.html', label: 'Team Lookup', page: 'team' },
     { href: 'seasons.html', label: 'Seasons', page: 'seasons' },
     { href: 'clubs.html', label: 'Club Teams', page: 'clubs' },
+    { href: 'contact.html', label: 'Contact Us', page: 'contact' },
   ];
 
   const LAST_CHECKED = 'October 2026';

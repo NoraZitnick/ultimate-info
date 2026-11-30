@@ -15,6 +15,7 @@ Open `index.html` in a browser — no build step or server required.
 | Team Lookup | `team.html` | Without `?id=`: searchable directory. With `?id=<team-id>`: team page with location, schedule, vibe, contact. Division chips link to the Seasons page. |
 | Seasons | `seasons.html` | Fall, Winter Club, Spring and Summer Club in order, each with the same fact sheet (from `SEASON_FACTS` in `js/data.js`) plus events and dates. Timeline bars jump to each season. |
 | Club Teams | `clubs.html` | Buttons to the BUYA and OAK program pages, how Club works, the teams, schedules, and registration links. |
+| Contact Us | `contact.html` | How to email the BADA GURLS team (contactgurlsprogram@gmail.com) with questions about getting into ultimate. |
 
 ## Code structure
 

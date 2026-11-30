@@ -96,6 +96,10 @@ img { max-width: 100%; }
 .skip-link:focus { top: 8px; }
 
 .muted { color: var(--ink-soft); font-size: .95rem; }
+.contact-card { max-width: 720px; margin: 24px auto; }
+.contact-card__button { margin: 8px 0 24px; font-size: 1.05rem; word-break: break-all; }
+.contact-card__subtitle { margin: 0 0 10px; font-size: 1.05rem; }
+.contact-card__note { margin: 20px 0 0; }
 .verified-note { margin: 14px 0 0; color: var(--school); font-size: .85rem; font-weight: 700; }
 .eyebrow {
   margin: 0 0 .4em; font-size: .78rem; font-weight: 800;
@@ -151,10 +155,12 @@ img { max-width: 100%; }
 .site-nav a:hover { background: var(--navy-2); color: #fff; }
 .site-nav a[aria-current='page'] { background: #fff; color: var(--navy); }
 
-@media (min-width: 760px) {
+/* Six nav links + brand need ~920px; below that, use the menu button. */
+@media (min-width: 960px) {
   .nav-toggle { display: none; }
   .site-nav { display: block; width: auto; padding: 0; }
   .site-nav ul { display: flex; gap: 6px; }
+  .site-nav a { white-space: nowrap; }
 }
 
 /* ---------- Footer ---------- */
