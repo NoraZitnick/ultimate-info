@@ -112,6 +112,11 @@ const Site = (() => {
     return teamOrgs(team).map(leagueBadge).join('');
   }
 
+  /** Lock badge for teams only certain players can join (e.g. one school's students). */
+  function restrictedBadge(team) {
+    return team.restricted ? `<span class="badge badge--restricted">🔒 ${escapeHtml(team.restricted)}</span>` : '';
+  }
+
   function genderBadge(genderKey) {
     return `<span class="badge badge--gender">${escapeHtml(GENDERS[genderKey].label)}</span>`;
   }
@@ -213,6 +218,7 @@ const Site = (() => {
     leagueBadge,
     orgBadges,
     genderBadge,
+    restrictedBadge,
     divisionChip,
     addBaseLayer,
     bindSegmented,

@@ -435,6 +435,8 @@ const TEAMS = [
     vibe: 'School girls’ team in Richmond.',
     contact: { name: 'Zach Paschall', email: 'zacharypaschall@gmail.com', coaches: 'Zach Paschall' },
     joining: 'Making Waves students only',
+    /** Only these players can join; shown as a lock badge. */
+    restricted: 'Students only',
   },
   {
     id: 'new-tech-penguins',
@@ -451,6 +453,8 @@ const TEAMS = [
     vibe: 'Napa’s high school team. Developmental.',
     contact: { name: 'Nicholas Westfall', email: 'Nicholas_westfall@nvusd.org', coaches: 'Nicholas Westfall' },
     joining: 'New Tech students only',
+    /** Only these players can join; shown as a lock badge. */
+    restricted: 'Students only',
   },
   {
     id: 'sf-dragons',
@@ -467,6 +471,8 @@ const TEAMS = [
     vibe: 'San Francisco team run by Ultimate Impact, a nonprofit that pairs ultimate with mentoring and tutoring. Plays D1.',
     contact: { name: 'Sarafina Angstadt-Leto', email: 'sarafina@ultimate-impact.org', coaches: 'Rocky Beach, Sarafina Angstadt-Leto' },
     joining: 'Ultimate Impact participants only',
+    /** Only these players can join; shown as a lock badge. */
+    restricted: 'Participants only',
   },
   {
     id: 'ma-bears',
@@ -483,6 +489,8 @@ const TEAMS = [
     vibe: 'School developmental team. Fall only.',
     contact: { name: 'Jean-Philippe Loose', email: 'loosejp@gmail.com', coaches: 'Jean-Philippe Loose' },
     joining: 'M-A students only',
+    /** Only these players can join; shown as a lock badge. */
+    restricted: 'Students only',
   },
   {
     id: 'burlingame-breeze',
@@ -514,6 +522,8 @@ const TEAMS = [
     vibe: 'School D2 team focused on learning the game.',
     contact: { name: 'Wes Chao', email: 'wes_chao@hotmail.com', coaches: 'Wes Chao' },
     joining: 'Nueva students only',
+    /** Only these players can join; shown as a lock badge. */
+    restricted: 'Students only',
   },
   {
     id: 'palo-alto-control',
@@ -559,6 +569,8 @@ const TEAMS = [
     vibe: 'San Jose school team. Plays D1.',
     contact: { name: 'General team email', email: 'bellarminecp.ultimate@gmail.com', coaches: 'Afifa Tawil, Zack Peterson' },
     joining: 'Bellarmine students only',
+    /** Only these players can join; shown as a lock badge. */
+    restricted: 'Students only',
   },
   {
     id: 'orchard-city-stacks',

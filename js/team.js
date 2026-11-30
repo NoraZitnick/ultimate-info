@@ -19,7 +19,7 @@
     return `
       <li>
         <a class="team-card team-card--${Site.teamColor(team)}" href="${Site.teamUrl(team)}">
-          <span class="team-card__badges">${Site.orgBadges(team)}${Site.genderBadge(team.gender)}</span>
+          <span class="team-card__badges">${Site.orgBadges(team)}${Site.genderBadge(team.gender)}${Site.restrictedBadge(team)}</span>
           <span class="team-card__name">${esc(team.name)}</span>
           <span class="team-card__meta">${esc(Site.teamSeasons(team))}</span>
         </a>
@@ -60,11 +60,26 @@
     const search = root.querySelector('[data-search]');
     const count = root.querySelector('[data-count]');
 
+    const GENDER_ORDER = ['girls', 'open', 'mixed'];
+    const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+
+    /** BADA: league teams first, then Girls before Open, then A–Z. Club programs: A–Z. */
+    function sortTeams(teams, groupKey) {
+      if (LEAGUES[groupKey].category === 'club') return [...teams].sort(byName);
+      return [...teams].sort((a, b) =>
+        (a.inLeague === false) - (b.inLeague === false)
+        || GENDER_ORDER.indexOf(a.gender) - GENDER_ORDER.indexOf(b.gender)
+        || byName(a, b));
+    }
+
     function update() {
       const visible = Site.filterTeams(TEAMS, state);
       count.textContent = `Showing ${visible.length} of ${TEAMS.length} teams`;
       root.querySelectorAll('[data-group]').forEach((group) => {
-        const teams = visible.filter((team) => Site.teamOrgs(team).includes(group.dataset.group));
+        const teams = sortTeams(
+          visible.filter((team) => Site.teamOrgs(team).includes(group.dataset.group)),
+          group.dataset.group,
+        );
         group.hidden = teams.length === 0;
         group.querySelector('[data-cards]').innerHTML = teams.map(teamCard).join('');
       });
@@ -161,7 +176,7 @@
       <section class="hero hero--team hero--${Site.teamColor(team)}">
         <div class="container">
           <a class="back-link" href="team.html">← All teams</a>
-          <div class="hero__badges">${Site.orgBadges(team)}${Site.genderBadge(team.gender)}<span class="badge badge--ghost">${esc(team.type)}</span></div>
+          <div class="hero__badges">${Site.orgBadges(team)}${Site.genderBadge(team.gender)}${Site.restrictedBadge(team)}<span class="badge badge--ghost">${esc(team.type)}</span></div>
           <h1>${esc(team.name)}</h1>
           <p class="hero__lead">${esc(team.program)}</p>
         </div>
@@ -171,6 +186,7 @@
         <div class="team-main">
           <section class="panel">
             <h2 class="panel__title">About</h2>
+            ${team.restricted ? `<p class="callout callout--restricted">🔒 <strong>Not open to everyone:</strong> ${esc(team.joining)}.</p>` : ''}
             <p class="vibe">${esc(team.vibe)}</p>
             ${team.squads ? `<p class="muted"><strong>Squads:</strong> ${esc(team.squads)}</p>` : ''}
           </section>

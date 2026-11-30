@@ -115,7 +115,7 @@
   function schoolPopup(team) {
     return `
       <div class="popup">
-        <div class="popup__badges">${Site.leagueStatusBadge(team)}${Site.genderBadge(team.gender)}</div>
+        <div class="popup__badges">${Site.leagueStatusBadge(team)}${Site.genderBadge(team.gender)}${Site.restrictedBadge(team)}</div>
         <h3 class="popup__title">${esc(team.name)}</h3>
         <p class="popup__meta">${esc(Site.teamSeasons(team))}</p>
         <p class="popup__meta">📍 ${esc(team.location.name)}</p>
@@ -209,7 +209,7 @@
           <span class="pin pin--${Site.schoolStatus(team)} pin--sm" aria-hidden="true">${GENDERS[team.gender].short}</span>
           <span class="team-row__text">
             <span class="team-row__name">${esc(team.name)}</span>
-            <span class="team-row__meta">${esc(GENDERS[team.gender].label)} · ${team.inLeague === false ? 'Non-league · ' : ''}${esc(team.location.name)}</span>
+            <span class="team-row__meta">${esc(GENDERS[team.gender].label)} · ${team.inLeague === false ? 'Non-league · ' : ''}${team.restricted ? `🔒 ${esc(team.restricted)} · ` : ''}${esc(team.location.name)}</span>
           </span>
         </button>
       </li>`;
