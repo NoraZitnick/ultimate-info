@@ -47,8 +47,8 @@ const LEAGUES = {
       note: 'BUYA’s main practice field. Some practices are elsewhere in the East Bay, Peninsula, South Bay or SF.',
       /** Practices rotate between sites; the dot marks the most common one. */
       varies: true,
-      lat: 37.8155,
-      lng: -122.2955,
+      lat: 37.8161,
+      lng: -122.2938,
     },
   },
   oak: {
@@ -71,8 +71,8 @@ const LEAGUES = {
     spot: {
       name: 'Estuary Park, Oakland',
       note: 'OAK’s home field for tryouts and its fall league; some practices are in Orinda.',
-      lat: 37.7886,
-      lng: -122.2622,
+      lat: 37.7898,
+      lng: -122.2672,
     },
   },
 };
@@ -182,8 +182,8 @@ const OAK_SUMMER_PRACTICE = [
 const OAK_LOCATION = {
   name: 'Estuary Park, Oakland',
   note: 'OAK holds tryouts and its fall league here; some practices are in Orinda. Confirm the current field with OAK.',
-  lat: 37.7886,
-  lng: -122.2622,
+  lat: 37.7898,
+  lng: -122.2672,
 };
 
 /**
@@ -196,7 +196,8 @@ const OAK_LOCATION = {
  * @property {string} type          School team / Community team / Club team
  * @property {string} ages
  * @property {string[]} divisions   Keys of DIVISIONS
- * @property {{name:string, note?:string, lat:number, lng:number}} location
+ * @property {{name:string, note?:string, cityOnly?:boolean, varies?:boolean, lat:number, lng:number}} location
+ *   cityOnly = only the city is known; the pin is the city center, not the practice field
  * @property {string|string[]} practice
  * @property {string} vibe
  * @property {{name?:string, email:string, coaches?:string, extra?:{label:string, email:string}[]}} contact
@@ -263,7 +264,7 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springD1', 'springD2', 'fall5v5'],
     squads: 'Spring: Open (D1) and Open 2 (D2). Fall: HUC Black and HUC Green.',
-    location: { name: 'El Cerrito High School', lat: 37.9095, lng: -122.3055 },
+    location: { name: 'El Cerrito High School', lat: 37.9053, lng: -122.2933 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Two open squads, so you can start in D2 and move up to D1.',
     contact: { name: 'General team email', email: 'echsultimateclub@gmail.com', coaches: 'Jason Draut, Ben Barry, Jen Pashley, Emily Denio' },
@@ -279,7 +280,7 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
     squads: 'Fall: GO X and GO Y.',
-    location: { name: 'El Cerrito High School', lat: 37.9095, lng: -122.3055 },
+    location: { name: 'El Cerrito High School', lat: 37.9053, lng: -122.2933 },
     practice: SCHOOL_PRACTICE,
     vibe: 'One of the top girls’ programs in the Bay. Big enough to field two fall teams.',
     contact: { name: 'General team email', email: 'echsultimateclub@gmail.com', coaches: 'Jason Draut, Ben Barry, Jen Pashley, Emily Denio' },
@@ -295,7 +296,7 @@ const TEAMS = [
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
     squads: 'Fall: DiscOTech Fever, Groove and Rhythm.',
-    location: { name: 'Oakland Technical High School', lat: 37.8297, lng: -122.2560 },
+    location: { name: 'Oakland Technical High School', lat: 37.8319, lng: -122.2556 },
     practice: [
       'Usually Tuesdays & Thursdays, 7–9pm at Oakland Tech',
     ],
@@ -313,7 +314,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
-    location: { name: 'Oakland Technical High School', lat: 37.8297, lng: -122.2560 },
+    location: { name: 'Oakland Technical High School', lat: 37.8319, lng: -122.2556 },
     practice: [
       'Usually Tuesdays & Thursdays, 7–9pm at Oakland Tech',
     ],
@@ -336,8 +337,8 @@ const TEAMS = [
       name: 'Cougar Field, Albany',
       note: 'The team competes with other groups for school district field space, so check with the coach for the current location.',
       varies: true,
-      lat: 37.8920,
-      lng: -122.2933,
+      lat: 37.8997,
+      lng: -122.2957,
     },
     practice: [
       'Fall: Tuesdays & Thursdays, 5–8pm',
@@ -359,7 +360,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
-    location: { name: 'Alameda', note: 'Fall league games are at Godfrey Park, Alameda.', lat: 37.7652, lng: -122.2416 },
+    location: { name: 'Alameda', cityOnly: true, note: 'Fall league games are at Godfrey Park, Alameda.', lat: 37.7652, lng: -122.2416 },
     practice: [
       'Winter: practice schedule not set yet',
       'Spring: practices expected Mon, Wed & Fri afternoons',
@@ -378,7 +379,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
-    location: { name: 'Alameda', note: 'Fall league games are at Godfrey Park, Alameda.', lat: 37.7652, lng: -122.2416 },
+    location: { name: 'Alameda', cityOnly: true, note: 'Fall league games are at Godfrey Park, Alameda.', lat: 37.7652, lng: -122.2416 },
     practice: [
       'Winter: practice schedule not set yet',
       'Spring: practices expected Mon, Wed & Fri afternoons',
@@ -398,7 +399,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['springD2'],
-    location: { name: 'Maybeck High School, Berkeley', lat: 37.8588, lng: -122.2535 },
+    location: { name: 'Maybeck High School, Berkeley', lat: 37.8609, lng: -122.2524 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Small-school D2 team. Low pressure.',
     contact: { name: 'Alicia Dantzker', email: 'aliciad@maybeckhs.org', coaches: 'Alicia Dantzker' },
@@ -413,7 +414,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
-    location: { name: 'Lamorinda (Miramonte High School area)', lat: 37.8628, lng: -122.1845 },
+    location: { name: 'Lamorinda (Miramonte High School area)', lat: 37.8412, lng: -122.1464 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Combined team from Bentley, Miramonte and Campolindo. Plays D1.',
     contact: { name: 'David Mariampolski', email: 'mariampolski@gmail.com', coaches: 'David Mariampolski' },
@@ -429,7 +430,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD2'],
-    location: { name: 'Castro Valley', lat: 37.6941, lng: -122.0864 },
+    location: { name: 'Castro Valley', cityOnly: true, lat: 37.6941, lng: -122.0864 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Community D2 team. No experience needed, and a good option if your school has no team.',
     contact: { name: 'Ali Zuckerbrow', email: 'aliz515@gmail.com', coaches: 'Ali Zuckerbrow, Elliot Simon, Cole Ramos' },
@@ -445,7 +446,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD2'],
-    location: { name: 'San Leandro', lat: 37.7249, lng: -122.1561 },
+    location: { name: 'San Leandro', cityOnly: true, lat: 37.7249, lng: -122.1561 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Developmental team for San Leandro-area players.',
     contact: { name: 'Rick Ford', email: 'rickford824@gmail.com', coaches: 'Rick Ford, Alvaro Rodriguez' },
@@ -461,7 +462,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
-    location: { name: 'Making Waves Academy, Richmond', lat: 37.9420, lng: -122.3250 },
+    location: { name: 'Making Waves Academy, Richmond', lat: 37.9888, lng: -122.3327 },
     practice: [
       'Wednesdays during lunch',
     ],
@@ -482,7 +483,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['springD2', 'fall5v5'],
-    location: { name: 'New Tech High School, Napa', lat: 38.3017, lng: -122.2970 },
+    location: { name: 'New Tech High School, Napa', lat: 38.3051, lng: -122.2892 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Napa’s high school team. Developmental.',
     contact: { name: 'Nicholas Westfall', email: 'Nicholas_westfall@nvusd.org', coaches: 'Nicholas Westfall' },
@@ -500,7 +501,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
-    location: { name: 'San Francisco', lat: 37.7599, lng: -122.4148 },
+    location: { name: 'San Francisco', cityOnly: true, lat: 37.7599, lng: -122.4148 },
     practice: SCHOOL_PRACTICE,
     vibe: 'San Francisco team run by Ultimate Impact, a nonprofit that pairs ultimate with mentoring and tutoring. Plays D1.',
     contact: { name: 'Sarafina Angstadt-Leto', email: 'sarafina@ultimate-impact.org', coaches: 'Rocky Beach, Sarafina Angstadt-Leto' },
@@ -518,7 +519,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['fall5v5'],
-    location: { name: 'Menlo-Atherton High School', lat: 37.4572, lng: -122.1700 },
+    location: { name: 'Menlo-Atherton High School', lat: 37.4623, lng: -122.1746 },
     practice: SCHOOL_PRACTICE,
     vibe: 'School developmental team. Fall only.',
     contact: { name: 'Jean-Philippe Loose', email: 'loosejp@gmail.com', coaches: 'Jean-Philippe Loose' },
@@ -536,7 +537,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['springD2', 'fall5v5'],
-    location: { name: 'Burlingame High School', lat: 37.5870, lng: -122.3560 },
+    location: { name: 'Burlingame High School', lat: 37.5831, lng: -122.3477 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Peninsula D2 team. Most players are beginners.',
     contact: { name: 'Jonathan Bass', email: 'jonathan.bass@gmail.com', coaches: 'Jonathan Bass, Christin Mullen' },
@@ -551,7 +552,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['springD2', 'fall5v5'],
-    location: { name: 'The Nueva School, San Mateo', lat: 37.5505, lng: -122.3040 },
+    location: { name: 'The Nueva School, San Mateo', lat: 37.5443, lng: -122.3001 },
     practice: SCHOOL_PRACTICE,
     vibe: 'School D2 team focused on learning the game.',
     contact: { name: 'Wes Chao', email: 'wes_chao@hotmail.com', coaches: 'Wes Chao' },
@@ -568,7 +569,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
-    location: { name: 'Palo Alto', lat: 37.4419, lng: -122.1430 },
+    location: { name: 'Palo Alto', cityOnly: true, lat: 37.4419, lng: -122.1430 },
     practice: SCHOOL_PRACTICE,
     vibe: 'Competitive D1 open team drawing from around Palo Alto.',
     contact: { name: 'Robert Srinivasiah', email: 'robbies@gmail.com', coaches: 'Robert Srinivasiah, Albert Chu, Raja Kapadia' },
@@ -583,7 +584,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springGirls', 'fall5v5'],
-    location: { name: 'IM South Fields, Stanford', note: 'Stanford intramural fields off Galvez St.', lat: 37.4313, lng: -122.1550 },
+    location: { name: 'IM South Fields, Stanford', note: 'Stanford intramural fields off Galvez St., next to General Lot 4.', lat: 37.4313, lng: -122.1556 },
     practice: [
       'Mondays & Wednesdays, 4:30–6pm',
       'Weekends 10am–12pm when there’s no other event scheduled',
@@ -611,7 +612,7 @@ const TEAMS = [
     type: 'School team',
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
-    location: { name: 'Bellarmine College Prep, San Jose', lat: 37.3410, lng: -121.9185 },
+    location: { name: 'Bellarmine College Prep, San Jose', lat: 37.3428, lng: -121.9181 },
     practice: [
       'Mondays & Wednesdays, 3–5pm',
     ],
@@ -632,7 +633,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD2', 'fall5v5'],
-    location: { name: 'Campbell', lat: 37.2872, lng: -121.9500 },
+    location: { name: 'Campbell', cityOnly: true, lat: 37.2872, lng: -121.9500 },
     practice: [
       'Fall practice schedule is kept up to date on the team website',
     ],
@@ -653,7 +654,7 @@ const TEAMS = [
     type: 'Community team',
     ages: HS_AGES,
     divisions: ['springD1', 'fall5v5'],
-    location: { name: 'Santa Cruz', lat: 36.9741, lng: -122.0308 },
+    location: { name: 'Santa Cruz', cityOnly: true, lat: 36.9741, lng: -122.0308 },
     practice: [
       'Tuesdays & Thursdays after school',
       'Sunday practices on turf if rain cancels other practices',
@@ -840,8 +841,8 @@ const TEAMS = [
       name: 'Estuary Park, Oakland',
       note: 'Practices alternate between Estuary Park and Wilder in Orinda.',
       varies: true,
-      lat: 37.7886,
-      lng: -122.2622,
+      lat: 37.7898,
+      lng: -122.2672,
     },
     practice: [
       '7–8 practices (about 2 a month), mid-November – early March',
@@ -1001,7 +1002,7 @@ const TEAMS = [
     type: 'Development program (no tryout)',
     ages: 'Grades 6–12 · beginner to advanced',
     divisions: ['oakFall'],
-    location: { name: 'Estuary Park, Oakland', lat: 37.7886, lng: -122.2622 },
+    location: { name: 'Estuary Park, Oakland', lat: 37.7898, lng: -122.2672 },
     practice: [
       'Six Sunday-evening sessions, mid-September to mid-October',
       'Each session: warm-up, drills, small-sided “minis” and full-field scrimmages',

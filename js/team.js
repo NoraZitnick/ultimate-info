@@ -205,10 +205,14 @@
         <aside class="team-side">
           <section class="panel">
             <h2 class="panel__title">Where they meet</h2>
+            ${location.cityOnly ? `
+            <p class="location-name">📍 ${esc(location.name)}</p>
+            <p>Practice location not confirmed. Please contact the coach for details.</p>
+            ${location.note ? `<p class="muted">${esc(location.note)}</p>` : ''}` : `
             <div id="team-map" class="team-map" role="img" aria-label="Map showing ${esc(location.name)}"></div>
             <p class="location-name"><a href="${directions}" target="_blank" rel="noopener">📍 ${location.varies ? 'Locations vary · usually ' : ''}${esc(location.name)}</a></p>
             ${location.note ? `<p class="muted">${esc(location.note)}</p>` : ''}
-            <a class="text-link" href="${directions}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            <a class="text-link" href="${directions}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`}
           </section>
 
           <section class="panel">
@@ -227,6 +231,8 @@ ${contactHtml(team, mailSubject)}
         </aside>
       </div>`;
 
+    // City-only teams have no known field, so they get no map.
+    if (location.cityOnly) return;
     const miniMap = L.map('team-map', { scrollWheelZoom: false, attributionControl: true })
       .setView([location.lat, location.lng], 14);
     Site.addBaseLayer(miniMap);

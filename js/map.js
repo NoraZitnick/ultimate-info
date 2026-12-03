@@ -118,7 +118,7 @@
         <div class="popup__badges">${Site.leagueStatusBadge(team)}${Site.genderBadge(team.gender)}${Site.restrictedBadge(team)}</div>
         <h3 class="popup__title">${esc(team.name)}</h3>
         <p class="popup__meta">${esc(Site.teamSeasons(team))}</p>
-        <p class="popup__meta">📍 ${esc(team.location.name)}</p>
+        <p class="popup__meta">📍 ${team.location.cityOnly ? `${esc(team.location.name)} · practice location not confirmed` : esc(team.location.name)}</p>
         <a class="btn btn--small" href="${Site.teamUrl(team)}">View team →</a>
       </div>`;
   }
