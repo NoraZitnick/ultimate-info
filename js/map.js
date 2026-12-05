@@ -40,27 +40,27 @@
   const teamBounds = L.latLngBounds(allPoints);
 
   const map = L.map('map', {
-    // Whole zoom levels only: at fractional zooms Leaflet scales the tiles with a CSS
-    // transform, which leaves hairline seams between them.
-    zoomSnap: 1,
-    zoomDelta: 1,
-    wheelPxPerZoomLevel: 100,
-    wheelDebounceTime: 30,
+    // Continuous zoom (like Google Maps). SeamlessTileLayer in common.js keeps tiles from
+    // showing seams at in-between zooms.
+    zoomSnap: 0,
+    zoomDelta: 0.5,
+    scrollWheelZoom: false, // replaced by SmoothWheelZoom below
     maxBounds: teamBounds.pad(0.6),
     maxBoundsViscosity: 1,
-    inertia: false,
+    inertia: true,
     bounceAtZoomLimits: false,
   });
+  SmoothWheelZoom.enable(map);
   // Leaflet animates the map back inside maxBounds after a move (a "bounce"); snap instead
   // so the edge simply stops the map.
   map.off('moveend', map._panInsideMaxBounds);
   map.on('moveend', () => map.panInsideBounds(map.options.maxBounds, { animate: false }));
   Site.addBaseLayer(map);
 
-  /** Stops users zooming out past the view that fits every team. */
+  /** Lets users zoom out only slightly past the view that fits every team. */
   function fitToBayArea() {
     const fitZoom = map.getBoundsZoom(teamBounds, false, L.point(40, 40));
-    map.setMinZoom(fitZoom);
+    map.setMinZoom(fitZoom - 0.5);
     map.fitBounds(teamBounds, { padding: [40, 40] });
   }
 
@@ -288,7 +288,7 @@
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        map.setMinZoom(map.getBoundsZoom(teamBounds, false, L.point(40, 40)));
+        map.setMinZoom(map.getBoundsZoom(teamBounds, false, L.point(40, 40)) - 0.5);
       }, 200);
     });
   }

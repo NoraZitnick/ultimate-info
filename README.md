@@ -24,6 +24,7 @@ css/styles.css   all styles (design tokens at the top)
 js/data.js       LEAGUES, GENDERS, DIVISIONS, TEAMS — the only place team info lives
 js/common.js     Site helpers: header/footer, escaping, filtering, badges
 js/map.js        map page
+js/smooth-zoom.js  Google Maps–style smooth mouse-wheel zoom for the Team Map
 js/team.js       team lookup page
 js/clubs.js      renders club team cards + registration links from data
 js/org.js        Club program page

@@ -131,8 +131,29 @@ const Site = (() => {
    * Adds the shared basemap: a colored street map. On high-DPI screens Leaflet
    * loads the next zoom level's tiles at half size, so roads and labels stay sharp.
    */
+  // Leaflet places every tile with its own 3D transform, so the browser draws each tile as a
+  // separate layer and rounds each to the pixel grid on its own. At in-between zoom levels that
+  // leaves hairline gaps between tiles. Positioning tiles with left/top instead keeps a whole
+  // zoom level in one layer that's scaled as a unit, so the tiles meet with no seams.
+  // Built on first use, because pages without a map don't load Leaflet (so `L` doesn't exist).
+  let SeamlessTileLayer = null;
+  function seamlessTileLayer() {
+    SeamlessTileLayer ??= L.TileLayer.extend({
+      _addTile(coords, container) {
+        L.TileLayer.prototype._addTile.call(this, coords, container);
+        const tile = this._tiles[this._tileCoordsToKey(coords)].el;
+        const pos = this._getTilePos(coords);
+        tile.style.transform = '';
+        tile.style.left = `${pos.x}px`;
+        tile.style.top = `${pos.y}px`;
+      },
+    });
+    return SeamlessTileLayer;
+  }
+
   function addBaseLayer(map) {
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    const SeamlessTileLayer = seamlessTileLayer();
+    new SeamlessTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 18,
       detectRetina: true,
       keepBuffer: 4,
