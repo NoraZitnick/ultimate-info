@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Circle badge with a flying frisbee inside -->
+  <circle cx="32" cy="32" r="30" fill="#fff" stroke="#ffb703" stroke-width="4"/>
+  <g transform="rotate(-18 32 33)">
+    <ellipse cx="32" cy="36" rx="19" ry="7" fill="#c98a00"/>
+    <ellipse cx="32" cy="33" rx="19" ry="7" fill="#ffb703"/>
+    <ellipse cx="32" cy="32.4" rx="12" ry="4.2" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>
+  </g>
+  <path d="M10 24 q5 -2 9 -1 M8 31 q4 -1.5 7 -1" stroke="#9aa6c4" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

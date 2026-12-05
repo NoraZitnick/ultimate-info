@@ -185,7 +185,7 @@ const Site = (() => {
     slot.innerHTML = `
       <div class="site-header__inner">
         <a class="brand" href="index.html" aria-label="Bay Area HS Ultimate home">
-          <span class="brand__disc" aria-hidden="true"></span>
+          <img class="brand__disc" src="images/logo.svg" alt="" width="34" height="34">
           <span class="brand__text">Bay Area <strong>HS Ultimate</strong></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
