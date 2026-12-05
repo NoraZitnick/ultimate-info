@@ -684,3 +684,7 @@ a.timeline__bar:hover { color: #fff; filter: brightness(1.12); transform: transl
 
 .event__tag--league { background: color-mix(in srgb, var(--school) 16%, #fff); color: #0d6b3a; }
 .event__tag--nonleague { background: color-mix(in srgb, var(--inactive) 20%, #fff); color: #7a4f00; }
+
+/* Keep Leaflet's internal layers (zoom buttons at z-index 1000, popups, etc.) inside each map,
+   so the sticky site header always stays on top when the page scrolls. */
+.leaflet-container { isolation: isolate; }

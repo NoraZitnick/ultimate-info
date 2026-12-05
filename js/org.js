@@ -95,6 +95,7 @@
               <p class="muted">${esc(c.label)}</p>
               <a class="btn btn--block org-contact" href="mailto:${esc(c.email)}">✉ ${esc(c.email)}</a>`).join('')}
             <p><a class="text-link" href="${esc(org.url)}" target="_blank" rel="noopener">${esc(org.name)} website ↗</a></p>
+            ${org.instagram ? `<p><a class="text-link" href="${Site.instagramUrl(org.instagram)}" target="_blank" rel="noopener">Instagram @${esc(org.instagram)} ↗</a></p>` : ''}
           </section>
         </aside>
       </div>`;

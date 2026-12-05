@@ -31,6 +31,7 @@ const LEAGUES = {
     blurb: 'Gold Rush, Cali Roll and the summer YCC teams.',
     about: 'Started in 2020. Runs the Bay Area’s winter Club teams (Gold Rush and Cali Roll) and its summer YCC teams.',
     url: 'https://www.bayultimateyouth.org/',
+    instagram: 'bayultimateyouth',
     contacts: [
       { label: 'Winter Club', email: 'club@bayultimateyouth.org' },
       { label: 'Summer YCC', email: 'ycc@bayultimateyouth.org' },
@@ -59,6 +60,7 @@ const LEAGUES = {
     blurb: 'Storm, Frost, Tempest, Vortex, smOAK, Sparks, Blaze and more.',
     about: 'Oakland youth program with winter and summer Club teams (including middle school teams) plus a fall development league. Home of smOAK, 2025 and 2026 U20 boys’ national champions.',
     url: 'https://www.oakultimate.com/home',
+    instagram: 'oakultimate',
     contacts: [{ label: 'General questions', email: 'operations@oakultimate.com' }],
     /** Official OAK pages (each links to that season's current registration form). */
     registration: [
@@ -215,6 +217,7 @@ const TEAMS = [
   /* ---------- BADA: school & community teams ---------- */
   {
     id: 'bhs-coup',
+    instagram: 'berkeleyhighultimate',
     name: 'Berkeley High Coup',
     program: 'Berkeley High School',
     league: 'bada',
@@ -236,6 +239,7 @@ const TEAMS = [
   },
   {
     id: 'bhs-hysteria',
+    instagram: 'bhshysteria',
     name: 'Berkeley High Hysteria',
     program: 'Berkeley High School (Coup program)',
     league: 'bada',
@@ -288,6 +292,7 @@ const TEAMS = [
   },
   {
     id: 'discotech',
+    instagram: 'oaklandtechultimate',
     name: 'Oakland Tech DiscOTech',
     program: 'Oakland Technical High School',
     league: 'bada',
@@ -307,6 +312,7 @@ const TEAMS = [
   },
   {
     id: 'oakland-tech-dynamos',
+    instagram: 'oaklandtechultimate',
     name: 'Oakland Tech Dynamos',
     program: 'Oakland Technical High School',
     league: 'bada',
@@ -325,6 +331,7 @@ const TEAMS = [
   },
   {
     id: 'albany-breakside',
+    instagram: 'albanyultimate_',
     name: 'Albany Breakside',
     program: 'Albany High School',
     league: 'bada',
@@ -353,6 +360,7 @@ const TEAMS = [
   },
   {
     id: 'monarchs-open',
+    instagram: 'alameda_monarchs',
     name: 'Alameda Monarchs',
     program: 'Alameda Ultimate Program',
     league: 'bada',
@@ -372,6 +380,7 @@ const TEAMS = [
   },
   {
     id: 'monarchs-gx',
+    instagram: 'alameda_monarchs',
     name: 'Alameda Monarchs GX',
     program: 'Alameda Ultimate Program',
     league: 'bada',
@@ -493,6 +502,7 @@ const TEAMS = [
   },
   {
     id: 'sf-dragons',
+    instagram: 'ultiimpact',
     inLeague: false,
     name: 'SF Dragons',
     program: 'Ultimate Impact',
@@ -505,9 +515,7 @@ const TEAMS = [
     practice: SCHOOL_PRACTICE,
     vibe: 'San Francisco team run by Ultimate Impact, a nonprofit that pairs ultimate with mentoring and tutoring. Plays D1.',
     contact: { name: 'Sarafina Angstadt-Leto', email: 'sarafina@ultimate-impact.org', coaches: 'Rocky Beach, Sarafina Angstadt-Leto' },
-    joining: 'Ultimate Impact participants only',
-    /** Only these players can join; shown as a lock badge. */
-    restricted: 'Participants only',
+    joining: 'Open to anyone. Join Ultimate Impact to play.',
   },
   {
     id: 'ma-bears',
@@ -577,6 +585,7 @@ const TEAMS = [
   },
   {
     id: 'palo-alto-heartbreak',
+    instagram: 'heartbreakultimate',
     name: 'Palo Alto Heartbreak',
     program: 'Community team (Palo Alto)',
     league: 'bada',
@@ -625,6 +634,7 @@ const TEAMS = [
   },
   {
     id: 'orchard-city-stacks',
+    instagram: 'orchardcitystacks',
     inLeague: false,
     name: 'Orchard City Stacks',
     program: 'Orchard City Stacks Ultimate',
@@ -691,6 +701,7 @@ const TEAMS = [
   },
   {
     id: 'cali-roll',
+    instagram: 'californiarollulti',
     name: 'Cali Roll',
     program: 'Bay Ultimate Youth (BUYA)',
     league: 'buya',
@@ -709,7 +720,6 @@ const TEAMS = [
     joining: 'Tryout required · $15 tryout + $325 season fee (scholarships available)',
     links: [
       { label: 'Tryouts & registration', url: 'https://www.bayultimateyouth.org/club' },
-      { label: 'Instagram', url: 'https://www.instagram.com/californiarollulti/' },
     ],
   },
   {

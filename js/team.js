@@ -155,13 +155,23 @@
           </section>`;
   }
 
+  /** The team's own Instagram, or else its club program's account(s). */
+  function instagramLinks(team) {
+    if (team.instagram) return [{ label: `Instagram @${team.instagram}`, url: Site.instagramUrl(team.instagram) }];
+    return Site.teamOrgs(team)
+      .map((key) => LEAGUES[key])
+      .filter((org) => org.instagram)
+      .map((org) => ({ label: `${org.name} Instagram @${org.instagram}`, url: Site.instagramUrl(org.instagram) }));
+  }
+
   function linksHtml(team) {
-    if (!team.links?.length) return '';
+    const links = [...(team.links ?? []), ...instagramLinks(team)];
+    if (!links.length) return '';
     return `
       <section class="panel">
         <h2 class="panel__title">Sign up &amp; links</h2>
         <div class="link-buttons">
-          ${team.links.map((link) => `<a class="btn" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)} ↗</a>`).join('')}
+          ${links.map((link) => `<a class="btn" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)} ↗</a>`).join('')}
         </div>
       </section>`;
   }

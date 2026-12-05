@@ -34,6 +34,10 @@ const Site = (() => {
     return SEASON_LINKS[DIVISIONS[divisionKey].season];
   }
 
+  function instagramUrl(handle) {
+    return `https://www.instagram.com/${encodeURIComponent(handle)}/`;
+  }
+
   function orgUrl(leagueKey) {
     return `org.html?org=${encodeURIComponent(leagueKey)}`;
   }
@@ -227,6 +231,7 @@ const Site = (() => {
     escapeHtml,
     teamUrl,
     orgUrl,
+    instagramUrl,
     divisionUrl,
     findTeam,
     teamOrgs,
