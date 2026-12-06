@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ultimateinfo.gurlsprogram.org/sitemap.xml
