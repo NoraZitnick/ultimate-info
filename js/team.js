@@ -176,8 +176,17 @@
       </section>`;
   }
 
+  /** Per-team meta description so search engines don't treat team pages as duplicates. */
+  function setDescription(team) {
+    const kind = `${GENDERS[team.gender].label} ${team.type.replace(/\s*\(.*\)/, '').toLowerCase()}`;
+    const text = `${team.name} (${team.program}): ${kind} in ${team.location.name}. `
+      + 'Ultimate frisbee practice times, seasons, how to join and contacts.';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', text);
+  }
+
   function renderDetail(team) {
     document.title = `${team.name} · Bay Area HS Ultimate`;
+    setDescription(team);
     const { location } = team;
     const directions = `https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`;
     const mailSubject = encodeURIComponent(`Interested in ${team.name}`);

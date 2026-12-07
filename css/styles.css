@@ -366,6 +366,7 @@ img { max-width: 100%; }
   background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .panel__title { font-family: var(--font); font-weight: 800; font-size: 1.15rem; margin-bottom: .6em; }
+.panel__title--sub { margin-top: 1.4em; }
 
 .card-grid {
   list-style: none; margin: 0 0 8px; padding: 0;
