@@ -26,8 +26,9 @@ const Site = (() => {
       .replace(/'/g, '&#39;');
   }
 
+  /** Static per-team page built by scripts/build-pages.js. */
   function teamUrl(team) {
-    return `team.html?id=${encodeURIComponent(team.id)}`;
+    return `teams/${encodeURIComponent(team.id)}.html`;
   }
 
   function divisionUrl(divisionKey) {

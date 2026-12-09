@@ -3,7 +3,11 @@
 A static website for Bay Area high school ultimate frisbee players: a map of every team, team
 lookup pages, how the seasons work, and how club teams (BUYA & OAK) work.
 
-Open `index.html` in a browser — no build step or server required.
+Open `index.html` in a browser — no server required.
+
+**After adding, removing or renaming a team in `js/data.js`, run `node scripts/build-pages.js`.** It rebuilds the
+per-team pages in `teams/` and `sitemap.xml`. (Changing other team details doesn't need it, except the name,
+program, type or location, which appear in each page's title and description.)
 
 ## Pages
 
@@ -12,7 +16,8 @@ Open `index.html` in a browser — no build step or server required.
 | Home | `index.html` | Landing page: what the site is for, how to use Team Lookup, and who BADA GURLS are. |
 | Team Map | `map.html` | Colored street map: green = high school team in a 2026 BADA league, amber = high school team not in a league this year, blue = one dot per Club program (BUYA, OAK). Filter by Girls / Open / Mixed, team type, or search. Zoom and panning stop at the Bay Area edge. |
 | Club Program | `org.html?org=buya` / `?org=oak` | Every team in that program, grouped by season, with ages; practice area, registration pages, contacts. Opened by clicking a club dot. |
-| Team Lookup | `team.html` | Without `?id=`: searchable directory. With `?id=<team-id>`: team page with location, schedule, vibe, contact. Division chips link to the Seasons page. |
+| Team Lookup | `team.html` | Searchable directory of every team. Old `team.html?id=<team-id>` links redirect to the team's page. |
+| Team page | `teams/<team-id>.html` | One generated page per team (location, schedule, vibe, contact), with the team name in the title for Google and link previews. Division chips link to the Seasons page. |
 | Seasons | `seasons.html` | Fall, Winter Club, Spring and Summer Club in order, each with the same fact sheet (from `SEASON_FACTS` in `js/data.js`) plus events and dates. Timeline bars jump to each season. |
 | Club Teams | `clubs.html` | Buttons to the BUYA and OAK program pages, how Club works, the teams, schedules, and registration links. |
 | Contact Us | `contact.html` | How to email the BADA GURLS team (contactgurlsprogram@gmail.com) with questions about getting into ultimate. |
@@ -26,6 +31,8 @@ js/common.js     Site helpers: header/footer, escaping, filtering, badges
 js/map.js        map page
 js/smooth-zoom.js  Google Maps–style smooth mouse-wheel zoom for the Team Map
 js/team.js       team lookup page
+scripts/build-pages.js  generates teams/*.html and sitemap.xml from js/data.js
+teams/           generated team pages (don't edit by hand)
 js/clubs.js      renders club team cards + registration links from data
 js/org.js        Club program page
 js/seasons.js    season fact sheets

@@ -1,51 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ultimateinfo.gurlsprogram.org/</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/map.html</loc></url>
   <url><loc>https://ultimateinfo.gurlsprogram.org/clubs.html</loc></url>
   <url><loc>https://ultimateinfo.gurlsprogram.org/seasons.html</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/map.html</loc></url>
   <url><loc>https://ultimateinfo.gurlsprogram.org/contact.html</loc></url>
   <url><loc>https://ultimateinfo.gurlsprogram.org/org.html?org=buya</loc></url>
   <url><loc>https://ultimateinfo.gurlsprogram.org/org.html?org=oak</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=bhs-coup</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=bhs-hysteria</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=ec-huc</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=ec-go</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=discotech</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=oakland-tech-dynamos</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=albany-breakside</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=monarchs-open</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=monarchs-gx</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=maybeck-pineapples</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=run-bmc</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=castro-valley-wombats</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=sky-pirates</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=making-waves</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=new-tech-penguins</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=sf-dragons</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=ma-bears</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=burlingame-breeze</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=nueva-mavericks</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=palo-alto-control</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=palo-alto-heartbreak</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=bellarmine-bells</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=orchard-city-stacks</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=santa-cruz</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=gold-rush</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=cali-roll</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=red-dawn</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=california-current</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=happy-cows</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=aftershock</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=oak-storm</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=oak-frost</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=oak-tempest</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=oak-vortex</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=oak-blaze</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=smoak</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=embers</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=sparks</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=ignite</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=flaming-hydras</loc></url>
-  <url><loc>https://ultimateinfo.gurlsprogram.org/team.html?id=oak-fall-mini</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/bhs-coup.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/bhs-hysteria.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/ec-huc.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/ec-go.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/discotech.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/oakland-tech-dynamos.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/albany-breakside.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/monarchs-open.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/monarchs-gx.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/maybeck-pineapples.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/run-bmc.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/castro-valley-wombats.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/sky-pirates.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/making-waves.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/new-tech-penguins.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/sf-dragons.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/ma-bears.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/burlingame-breeze.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/nueva-mavericks.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/palo-alto-control.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/palo-alto-heartbreak.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/bellarmine-bells.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/orchard-city-stacks.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/santa-cruz.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/gold-rush.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/cali-roll.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/red-dawn.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/california-current.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/happy-cows.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/aftershock.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/oak-storm.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/oak-frost.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/oak-tempest.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/oak-vortex.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/oak-blaze.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/smoak.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/embers.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/sparks.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/ignite.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/flaming-hydras.html</loc></url>
+  <url><loc>https://ultimateinfo.gurlsprogram.org/teams/oak-fall-mini.html</loc></url>
 </urlset>

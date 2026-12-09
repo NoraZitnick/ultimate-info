@@ -1,7 +1,8 @@
 /**
  * Team Lookup page.
  *  - team.html            -> searchable directory of every team
- *  - team.html?id=<id>    -> detail page for one team
+ *  - teams/<id>.html      -> detail page for one team (built by scripts/build-pages.js)
+ *  - team.html?id=<id>    -> old link format; redirects to teams/<id>.html
  */
 (() => {
   'use strict';
@@ -176,17 +177,8 @@
       </section>`;
   }
 
-  /** Per-team meta description so search engines don't treat team pages as duplicates. */
-  function setDescription(team) {
-    const kind = `${GENDERS[team.gender].label} ${team.type.replace(/\s*\(.*\)/, '').toLowerCase()}`;
-    const text = `${team.name} (${team.program}): ${kind} in ${team.location.name}. `
-      + 'Ultimate frisbee practice times, seasons, how to join and contacts.';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', text);
-  }
-
   function renderDetail(team) {
     document.title = `${team.name} · Bay Area HS Ultimate`;
-    setDescription(team);
     const { location } = team;
     const directions = `https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`;
     const mailSubject = encodeURIComponent(`Interested in ${team.name}`);
@@ -275,11 +267,13 @@ ${contactHtml(team, mailSubject)}
       </div>`;
   }
 
-  const id = new URLSearchParams(window.location.search).get('id');
+  const pageId = document.body.dataset.teamId;  // set on the static teams/<id>.html pages
+  const queryId = new URLSearchParams(window.location.search).get('id');
+  const id = pageId ?? queryId;
+  const team = id ? Site.findTeam(id) : null;
   if (!id) renderDirectory();
-  else {
-    const team = Site.findTeam(id);
-    if (team) renderDetail(team);
-    else renderNotFound(id);
-  }
+  // Old team.html?id= links (and Google's copies of them) move to the static page.
+  else if (team && !pageId) window.location.replace(Site.teamUrl(team));
+  else if (team) renderDetail(team);
+  else renderNotFound(id);
 })();
