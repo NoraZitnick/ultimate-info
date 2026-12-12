@@ -33,7 +33,8 @@ function describe(team) {
 }
 
 function replaceOnce(html, from, to) {
-  if (!html.includes(from)) throw new Error(`team.html no longer contains: ${from}`);
+  const found = from instanceof RegExp ? from.test(html) : html.includes(from);
+  if (!found) throw new Error(`team.html no longer contains: ${from}`);
   return html.replace(from, to);
 }
 
@@ -44,7 +45,7 @@ function teamPage(template, team) {
   let html = template;
   // <base> keeps every relative link (css/, js/, images/, nav links) pointing at the site root.
   html = replaceOnce(html, '<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="../">');
-  html = replaceOnce(html, '<title>Team Lookup · Bay Area HS Ultimate</title>', [
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, [
     `<title>${title}</title>`,
     `  <link rel="canonical" href="${url}">`,
     `  <meta property="og:title" content="${title}">`,

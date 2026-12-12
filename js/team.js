@@ -28,7 +28,7 @@
   }
 
   function renderDirectory() {
-    document.title = 'Team Lookup · Bay Area HS Ultimate';
+    document.title = 'Find a High School Ultimate Team · Bay Area HS Ultimate';
     root.innerHTML = `
       <section class="hero hero--compact">
         <div class="container">
